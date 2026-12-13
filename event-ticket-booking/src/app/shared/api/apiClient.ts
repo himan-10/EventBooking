@@ -2,7 +2,7 @@ import axios from "axios";
 
 const apiBaseUrl =
   process.env.NEXT_PUBLIC_API_URL?.replace(/\/+$/, "") ??
-  "http://localhost:5000/api";
+  "https://eventbooking-5-h2ik.onrender.com/api";
 
 export const apiClient = axios.create({
   baseURL: apiBaseUrl,
