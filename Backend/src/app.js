@@ -9,7 +9,7 @@ const bookingRoutes = require("./routes/bookingRoutes.js");
 const adminRoutes = require("./routes/adminRoutes.js");
 const app = express();
 
-const allowedOrigins = (
+const configuredOrigins = (
     process.env.FRONTEND_URLS ||
     process.env.FRONTEND_URL ||
     "http://localhost:3000"
@@ -17,6 +17,9 @@ const allowedOrigins = (
     .split(",")
     .map((origin) => origin.trim())
     .filter(Boolean);
+const allowedOrigins = [
+    ...new Set([...configuredOrigins, "https://eventrabooking.netlify.app"]),
+];
 
 app.use(
     cors({

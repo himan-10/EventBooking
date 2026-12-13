@@ -1,7 +1,4 @@
 
-import express from "express";
-import cors from "cors";
-import dotenv from "dotenv";
 const User = require("../models/user");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
