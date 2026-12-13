@@ -1,0 +1,538 @@
+.page {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  background: var(--eventra-page-background);
+  color: var(--color-text-primary);
+}
+
+.container {
+  width: min(100%, 1280px);
+  flex: 1;
+  margin: 0 auto;
+  padding: 48px 32px 64px;
+}
+
+.pageHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.pageHeader h1 {
+  margin: 0;
+  font-family: var(--font-display), sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  line-height: 40px;
+}
+
+.pageHeader p {
+  margin: 6px 0 0;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.headerControls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.viewToggle {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-app-shell);
+}
+
+.viewToggle button {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition:
+    background-color 120ms ease-out,
+    color 120ms ease-out;
+}
+
+.viewToggle button svg {
+  width: 17px;
+  height: 17px;
+}
+
+.viewToggle .toggleActive {
+  background: var(--color-primary);
+  color: var(--color-primary-text);
+}
+
+.loadingButton {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.loadingButton svg {
+  width: 16px;
+  height: 16px;
+  color: var(--color-primary-accent);
+}
+
+.filterBar {
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) 180px 150px 150px;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface);
+}
+
+.searchField,
+.selectField {
+  position: relative;
+  min-width: 0;
+}
+
+.searchField {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-app-shell);
+}
+
+.searchField svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  color: var(--color-primary-accent);
+}
+
+.searchField input,
+.selectField select {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--color-text-primary);
+  font-size: 14px;
+}
+
+.searchField input::placeholder {
+  color: var(--color-text-secondary);
+}
+
+.searchField:focus-within,
+.selectField select:focus-visible {
+  border-color: var(--color-primary-accent);
+  box-shadow: 0 0 0 3px rgb(124 58 237 / 16%);
+}
+
+.selectField select {
+  padding: 0 36px 0 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-app-shell);
+  cursor: pointer;
+  transition:
+    border-color 120ms ease-out,
+    box-shadow 120ms ease-out;
+}
+
+.resultsRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 24px 0 16px;
+}
+
+.resultsRow p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+
+.resultsRow button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  border: 0;
+  background: transparent;
+  color: var(--color-primary-accent);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.resultsRow button svg {
+  width: 14px;
+  height: 14px;
+}
+
+.eventsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 20px;
+}
+
+.listGrid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+.emptyState {
+  display: grid;
+  min-height: 280px;
+  justify-items: center;
+  align-content: center;
+  padding: 32px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface);
+  text-align: center;
+}
+
+.emptyState > svg {
+  width: 32px;
+  height: 32px;
+  color: var(--color-primary-accent);
+}
+
+.emptyState h2 {
+  margin: 14px 0 6px;
+  font-family: var(--font-display), sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+}
+
+.emptyState p {
+  margin: 0 0 18px;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.emptyState button {
+  min-height: 42px;
+  padding: 0 16px;
+  border: 1px solid var(--color-primary);
+  border-radius: 8px;
+  background: var(--color-primary);
+  color: var(--color-primary-text);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid rgb(74 68 85 / 48%);
+}
+
+.pagination p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+
+.pageControls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pageControls button {
+  display: inline-flex;
+  min-width: 38px;
+  height: 38px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.pageControls button svg {
+  width: 15px;
+  height: 15px;
+}
+
+.pageControls button:disabled {
+  border-color: rgb(74 68 85 / 48%);
+  background: var(--color-app-shell);
+  color: rgb(204 195 216 / 45%);
+  cursor: not-allowed;
+}
+
+.pageControls .pageActive {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-primary-text);
+}
+
+.skeletonCard {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface);
+}
+
+.skeletonMedia {
+  aspect-ratio: 16 / 9;
+  background: var(--color-container);
+}
+
+.skeletonContent {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+}
+
+.skeletonLineShort,
+.skeletonTitle,
+.skeletonLine,
+.skeletonPrice,
+.skeletonButton {
+  border-radius: 6px;
+  background: var(--color-container);
+  animation: pulse 1.3s ease-in-out infinite alternate;
+}
+
+.skeletonLineShort {
+  width: 38%;
+  height: 12px;
+}
+
+.skeletonTitle {
+  width: 72%;
+  height: 20px;
+}
+
+.skeletonLine {
+  width: 88%;
+  height: 12px;
+}
+
+.skeletonBottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.skeletonPrice {
+  width: 64px;
+  height: 24px;
+}
+
+.skeletonButton {
+  width: 108px;
+  height: 40px;
+}
+
+.listGrid .skeletonCard {
+  display: grid;
+  grid-template-columns: 288px minmax(0, 1fr);
+}
+
+.listGrid .skeletonMedia {
+  height: 220px;
+  aspect-ratio: auto;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.page :is(a, button, input, select):focus-visible {
+  outline: 2px solid var(--color-primary-accent);
+  outline-offset: 3px;
+}
+
+.apiError {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 18px 0;
+  padding: 12px 14px;
+  border: 1px solid rgb(255 180 171 / 45%);
+  border-radius: 10px;
+  background: rgb(255 180 171 / 8%);
+  color: #ffb4ab;
+  font-size: 13px;
+}
+
+.apiError button {
+  border: 0;
+  background: transparent;
+  color: #d2bbff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+}
+
+@keyframes pulse {
+  from {
+    opacity: 0.58;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 1020px) {
+  .container {
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+
+  .filterBar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .searchField {
+    grid-column: 1 / -1;
+  }
+
+  .eventsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .listGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .container {
+    padding: 36px 20px 48px;
+  }
+
+  .pageHeader {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .pageHeader h1 {
+    font-size: 28px;
+    line-height: 36px;
+  }
+
+  .headerControls {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .filterBar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .searchField {
+    grid-column: auto;
+  }
+
+  .eventsGrid,
+  .loadingGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .listGrid .skeletonCard {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .listGrid .skeletonMedia {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .pagination {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .pageControls {
+    width: 100%;
+  }
+
+  .pageControls button:first-child,
+  .pageControls button:last-child {
+    flex: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .headerControls {
+    align-items: stretch;
+  }
+
+  .loadingButton {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .resultsRow {
+    align-items: flex-start;
+  }
+
+  .pageControls button span {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page *,
+  .page *::before,
+  .page *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

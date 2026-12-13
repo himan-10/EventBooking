@@ -1,0 +1,92 @@
+.toast {
+  position: fixed;
+  z-index: 50;
+  right: 24px;
+  bottom: 24px;
+  display: flex;
+  width: min(360px, calc(100vw - 48px));
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--color-success);
+  border-radius: 12px;
+  background: #262A35;
+  box-shadow: 0 20px 50px rgb(10 14 24 / 44%);
+  animation: enter 220ms ease-out both;
+}
+
+.iconWrap {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 9999px;
+  background: var(--color-success-container);
+  color: var(--color-success);
+}
+
+.iconWrap svg {
+  width: 22px;
+  height: 22px;
+}
+
+.toastContent {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.toastContent strong {
+  color: var(--color-text-primary);
+  font-family: var(--font-display), sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.toastContent p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.toastContent > span {
+  color: var(--color-success);
+  font-family: var(--font-code), monospace;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.toastContent a {
+  width: fit-content;
+  margin-top: 4px;
+  color: var(--color-primary-accent);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 580px) {
+  .toast {
+    right: 16px;
+    bottom: 16px;
+    width: calc(100vw - 32px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    animation-duration: 0.01ms;
+  }
+}

@@ -1,0 +1,423 @@
+.page {
+  width: min(100%, 896px);
+  margin: 0 auto;
+}
+
+.formCard,
+.notFoundCard {
+  border: 1px solid #4a4455;
+  border-radius: 24px;
+  background: #171b26;
+}
+
+.formCard {
+  padding: 32px;
+}
+
+.formHeader {
+  padding-bottom: 20px;
+  border-bottom: 1px solid #4a4455;
+}
+
+.formHeader h2,
+.notFoundCard h2 {
+  margin: 0;
+  color: #dfe2f1;
+  font-family: var(--font-display), sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 32px;
+}
+
+.formHeader p {
+  margin: 6px 0 0;
+  color: #ccc3d8;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-top: 24px;
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 24px;
+}
+
+.formField {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 8px;
+  color: #dfe2f1;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 17px;
+}
+
+.formField > span:first-child {
+  color: #dfe2f1;
+}
+
+.required {
+  color: #d2bbff;
+}
+
+.fullWidth {
+  grid-column: 1 / -1;
+}
+
+.formField input,
+.formField select,
+.formField textarea,
+.dateTimePart input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid #4a4455;
+  border-radius: 8px;
+  outline: 0;
+  background: #0a0e18;
+  color: #dfe2f1;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  transition:
+    border-color 120ms ease-out,
+    box-shadow 120ms ease-out;
+}
+
+.formField textarea {
+  min-height: 112px;
+  padding: 12px;
+  resize: vertical;
+}
+
+.formField input:focus,
+.formField select:focus,
+.formField textarea:focus,
+.dateTimePart input:focus {
+  border-color: #d2bbff;
+  box-shadow: 0 0 0 2px rgb(210 187 255 / 18%);
+}
+
+.formField input::placeholder {
+  color: #8e899a;
+  opacity: 1;
+}
+
+.formField input::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  filter: invert(0.8);
+}
+
+.formField select option {
+  background: #171b26;
+  color: #dfe2f1;
+}
+
+.codeInput,
+.numericInput {
+  font-family: var(--font-mono), monospace !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.codeInput:read-only {
+  border-color: #3b3945;
+  background: #1c1f2a;
+  color: #d2bbff;
+  cursor: default;
+}
+
+.dateTimeField {
+  gap: 8px;
+}
+
+.dateTimeInputs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.dateTimePart {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 7px;
+  color: #ccc3d8;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.dateTimePart input {
+  font-size: 13px;
+}
+
+.fieldError {
+  color: #ffb4ab;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 17px;
+}
+
+.invalidInput,
+.invalidInput:focus {
+  border-color: #ffb4ab !important;
+  box-shadow: 0 0 0 2px rgb(255 180 171 / 18%) !important;
+}
+
+.invalidPrice,
+.invalidPrice:focus {
+  border-color: #ffb4ab !important;
+  box-shadow: 0 0 0 2px rgb(255 180 171 / 22%) !important;
+}
+
+.priceError {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 6px;
+  color: #ffb4ab;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 17px;
+}
+
+.formError {
+  margin: 0;
+  padding: 11px 13px;
+  border: 1px solid rgb(255 180 171 / 45%);
+  border-radius: 8px;
+  background: rgb(255 180 171 / 8%);
+  color: #ffb4ab;
+  font-size: 13px;
+  line-height: 19px;
+}
+
+.priceError svg {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+  margin-top: 1px;
+}
+
+.formFooter {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid #4a4455;
+}
+
+.cancelButton,
+.saveButton,
+.secondaryButton {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 16px;
+  border: 1px solid #4a4455;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    border-color 120ms ease-out,
+    background-color 120ms ease-out,
+    opacity 120ms ease-out;
+}
+
+.cancelButton,
+.secondaryButton {
+  background: #1c1f2a;
+  color: #dfe2f1;
+}
+
+.cancelButton:hover:not(:disabled),
+.secondaryButton:hover {
+  border-color: #d2bbff;
+}
+
+.saveButton {
+  border-color: #7c3aed;
+  background: #7c3aed;
+  color: #ede0ff;
+}
+
+.saveButton:hover:not(:disabled) {
+  border-color: #8b4af3;
+  background: #8b4af3;
+}
+
+.saveButton:disabled,
+.cancelButton:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.spinner {
+  width: 15px;
+  height: 15px;
+  border: 2px solid rgb(237 224 255 / 45%);
+  border-top-color: #ede0ff;
+  border-radius: 50%;
+  animation: spin 800ms linear infinite;
+}
+
+.notFoundCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 28px;
+}
+
+.notFoundCard p {
+  margin: 0;
+  color: #ccc3d8;
+  font-size: 13px;
+}
+
+.successToast {
+  position: fixed;
+  z-index: 120;
+  right: 24px;
+  bottom: 24px;
+  display: flex;
+  width: min(420px, calc(100vw - 32px));
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid #34d399;
+  border-radius: 16px;
+  background: #262a35;
+  box-shadow: 0 16px 40px rgb(0 0 0 / 35%);
+}
+
+.toastIcon {
+  display: flex;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #064e3b;
+  color: #a7f3d0;
+}
+
+.toastIcon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.toastText {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.toastText strong {
+  color: #a7f3d0;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+}
+
+.toastText > span {
+  color: #a7f3d0;
+  font-size: 12px;
+  line-height: 17px;
+}
+
+.dismissToast {
+  display: inline-flex;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #a7f3d0;
+  cursor: pointer;
+}
+
+.dismissToast:hover {
+  background: #313540;
+}
+
+.dismissToast svg {
+  width: 16px;
+  height: 16px;
+}
+
+.page a:focus-visible,
+.page button:focus-visible,
+.page select:focus-visible,
+.page input:focus-visible {
+  outline: 2px solid #d2bbff;
+  outline-offset: 3px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 640px) {
+  .formCard {
+    padding: 16px;
+    border-radius: 20px;
+  }
+
+  .formGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .fullWidth {
+    grid-column: auto;
+  }
+
+  .dateTimeInputs {
+    gap: 9px;
+  }
+
+  .formFooter {
+    flex-direction: column-reverse;
+  }
+
+  .cancelButton,
+  .saveButton {
+    width: 100%;
+  }
+
+  .successToast {
+    right: 16px;
+    bottom: 16px;
+    left: 16px;
+    width: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 2s;
+  }
+}

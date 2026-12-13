@@ -1,0 +1,255 @@
+.page {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  background: var(--eventra-page-background);
+  color: var(--color-text-primary);
+}
+
+.container {
+  width: min(100%, 1280px);
+  flex: 1;
+  margin: 0 auto;
+  padding: 48px 32px 64px;
+}
+
+.pageHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.pageHeader h1 {
+  margin: 0;
+  font-family: var(--font-display), sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  line-height: 40px;
+}
+
+.pageHeader p {
+  margin: 6px 0 0;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.bookAnother {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 16px;
+  border: 1px solid var(--color-primary);
+  border-radius: 8px;
+  background: var(--color-primary);
+  color: var(--color-primary-text);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 120ms ease-out, background-color 120ms ease-out;
+}
+
+.bookAnother:hover {
+  border-color: var(--color-primary-accent);
+  background: #8B4AF3;
+}
+
+.bookAnother svg {
+  width: 16px;
+  height: 16px;
+}
+
+.bookingsPanel {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+  background: var(--color-surface);
+}
+
+.loadError {
+  display: grid;
+  min-height: 220px;
+  align-content: center;
+  justify-items: center;
+  gap: 12px;
+  padding: 24px;
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+.loadError p {
+  margin: 0;
+  color: #ffb4ab;
+}
+
+.loadError button {
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--color-primary);
+  border-radius: 8px;
+  background: var(--color-primary);
+  color: var(--color-primary-text);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+}
+
+.toolbar {
+  display: flex;
+  min-height: 76px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.filterTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.filterTabs button {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  gap: 7px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 9999px;
+  background: var(--color-container);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  transition: color 120ms ease-out, background-color 120ms ease-out;
+}
+
+.filterTabs button span {
+  color: inherit;
+  opacity: 0.78;
+}
+
+.filterTabs .activeTab {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-primary-text);
+}
+
+.searchField {
+  display: flex;
+  width: min(100%, 288px);
+  min-height: 40px;
+  align-items: center;
+  gap: 9px;
+  padding: 0 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-app-shell);
+}
+
+.searchField svg {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+  color: var(--color-text-secondary);
+}
+
+.searchField input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--color-text-primary);
+  font-size: 14px;
+}
+
+.searchField input::placeholder {
+  color: var(--color-text-secondary);
+}
+
+.searchField:focus-within {
+  border-color: var(--color-primary-accent);
+  box-shadow: 0 0 0 3px rgb(124 58 237 / 16%);
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.page :is(a, button, input):focus-visible {
+  outline: 2px solid var(--color-primary-accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .container {
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+
+  .toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .searchField {
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 36px 16px 48px;
+  }
+
+  .pageHeader {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .pageHeader h1 {
+    font-size: 28px;
+    line-height: 36px;
+  }
+
+  .bookingsPanel {
+    border-radius: 16px;
+  }
+
+  .toolbar {
+    padding: 14px;
+  }
+
+  .filterTabs {
+    width: 100%;
+    gap: 6px;
+  }
+
+  .filterTabs button {
+    min-height: 34px;
+    padding: 0 10px;
+    font-size: 11px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page *,
+  .page *::before,
+  .page *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

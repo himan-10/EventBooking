@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--eventra-page-background);
+  --color-foreground: var(--color-text-primary);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-code);
+  --color-eventra-background: var(--eventra-page-background);
+  --color-eventra-shell: var(--color-app-shell);
+  --color-eventra-surface: var(--color-surface);
+  --color-eventra-container: var(--color-container);
+  --color-eventra-border: var(--color-border);
+  --color-eventra-primary: var(--color-primary);
+  --color-eventra-accent: var(--color-primary-accent);
+  --color-eventra-text: var(--color-text-primary);
+  --color-eventra-muted: var(--color-text-secondary);
+  --font-eventra-display: var(--font-display);
+  --font-eventra-mono: var(--font-code);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+  background: var(--eventra-page-background);
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--eventra-page-background);
+  color: var(--color-text-primary);
+  font-family: var(--font-body), sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: var(--color-primary);
+  color: var(--color-primary-text);
+}

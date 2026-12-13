@@ -1,0 +1,73 @@
+.categoryCard {
+  display: flex;
+  min-height: 104px;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  text-align: left;
+  transition:
+    transform 160ms ease-out,
+    border-color 120ms ease-out,
+    background-color 120ms ease-out,
+    box-shadow 160ms ease-out;
+}
+
+.categoryCard:hover,
+.selected {
+  transform: translateY(-2px);
+  border-color: var(--color-primary-accent);
+  background: var(--color-container);
+  box-shadow: 0 12px 26px rgb(10 14 24 / 25%);
+}
+
+.iconBox {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgb(210 187 255 / 14%);
+  border-radius: 12px;
+  background: rgb(124 58 237 / 16%);
+  color: var(--color-primary-accent);
+}
+
+.iconBox svg {
+  width: 22px;
+  height: 22px;
+  stroke-width: 1.75;
+}
+
+.textContent {
+  display: grid;
+  gap: 6px;
+}
+
+.title {
+  color: var(--color-text-primary);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 22px;
+}
+
+.count {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.categoryCard:focus-visible {
+  outline: 2px solid var(--color-primary-accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .categoryCard {
+    transition-duration: 0.01ms;
+  }
+}

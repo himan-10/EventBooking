@@ -1,0 +1,63 @@
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.chartsGrid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 24px;
+}
+
+.chartsGrid > :first-child {
+  grid-column: span 8;
+}
+
+.chartsGrid > :last-child {
+  grid-column: span 4;
+}
+
+.state {
+  display: grid;
+  min-height: 240px;
+  align-content: center;
+  justify-items: center;
+  gap: 12px;
+  padding: 24px;
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  text-align: center;
+}
+
+.state p {
+  margin: 0;
+  color: #ffb4ab;
+}
+
+.state button {
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--color-primary);
+  border-radius: 8px;
+  background: var(--color-primary);
+  color: var(--color-primary-text);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+}
+
+@media (max-width: 1023px) {
+  .chartsGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .chartsGrid > :first-child,
+  .chartsGrid > :last-child {
+    grid-column: auto;
+  }
+}

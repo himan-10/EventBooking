@@ -1,0 +1,202 @@
+.bookingCard {
+  position: sticky;
+  top: 88px;
+  padding: 24px;
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+  background: var(--color-surface);
+  box-shadow: 0 20px 50px rgb(10 14 24 / 22%);
+}
+
+.bookingHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgb(74 68 85 / 70%);
+}
+
+.priceBlock {
+  display: grid;
+  gap: 2px;
+}
+
+.priceBlock strong {
+  color: var(--color-text-primary);
+  font-family: var(--font-display), sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 40px;
+}
+
+.priceBlock span,
+.bookingHeader p {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+
+.bookingHeader p {
+  margin: 0 0 4px;
+  font-family: var(--font-code), monospace;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: right;
+}
+
+.quantitySection {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.quantityLabel {
+  color: var(--color-text-primary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.stepper {
+  display: grid;
+  grid-template-columns: 44px 56px 44px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-app-shell);
+}
+
+.stepper button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: var(--color-primary-accent);
+  cursor: pointer;
+}
+
+.stepper button:disabled {
+  color: rgb(204 195 216 / 38%);
+  cursor: not-allowed;
+}
+
+.stepper button svg {
+  width: 18px;
+  height: 18px;
+}
+
+.stepper output {
+  display: grid;
+  height: 44px;
+  place-items: center;
+  border-right: 1px solid var(--color-border);
+  border-left: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.breakdown {
+  display: grid;
+  gap: 14px;
+  margin-top: 20px;
+  padding: 16px;
+  border: 1px solid rgb(74 68 85 / 72%);
+  border-radius: 12px;
+  background: var(--color-container);
+}
+
+.breakdown div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
+
+.breakdown strong {
+  color: var(--color-text-primary);
+  font-family: var(--font-code), monospace;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.totalRow {
+  align-items: center;
+  padding-top: 14px;
+  border-top: 1px solid rgb(74 68 85 / 72%);
+}
+
+.totalRow span,
+.totalRow strong {
+  color: var(--color-primary-accent);
+  font-family: var(--font-display), sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.confirmButton {
+  display: inline-flex;
+  width: 100%;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+  border: 1px solid var(--color-primary);
+  border-radius: 8px;
+  background: var(--color-primary);
+  color: var(--color-primary-text);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-color 120ms ease-out, border-color 120ms ease-out;
+}
+
+.confirmButton:hover:not(:disabled) {
+  border-color: var(--color-primary-accent);
+  background: #8B4AF3;
+}
+
+.confirmButton:disabled {
+  border-color: var(--color-surface-high);
+  background: var(--color-surface-high);
+  color: var(--color-text-secondary);
+  cursor: not-allowed;
+}
+
+.bookingError {
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  border: 1px solid rgb(255 180 171 / 45%);
+  border-radius: 8px;
+  background: rgb(255 180 171 / 8%);
+  color: #ffb4ab;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  animation: spin 700ms linear infinite;
+}
+
+.bookingCard :is(button):focus-visible {
+  outline: 2px solid var(--color-primary-accent);
+  outline-offset: 3px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 900px) {
+  .bookingCard {
+    position: static;
+  }
+}

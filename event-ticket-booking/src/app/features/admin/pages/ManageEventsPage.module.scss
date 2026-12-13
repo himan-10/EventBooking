@@ -1,0 +1,749 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.pageHeading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.pageHeading h2 {
+  margin: 0;
+  color: #dfe2f1;
+  font-family: var(--font-display), sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 36px;
+}
+
+.eyebrow {
+  margin: 0 0 5px;
+  color: #d2bbff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+  line-height: 14px;
+}
+
+.subtitle {
+  margin: 5px 0 0;
+  color: #ccc3d8;
+  font-size: 13px;
+  line-height: 19px;
+}
+
+.newEventButton {
+  display: inline-flex;
+  min-height: 40px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 14px;
+  border: 1px solid #7c3aed;
+  border-radius: 8px;
+  background: #7c3aed;
+  color: #ede0ff;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 120ms ease-out, border-color 120ms ease-out;
+}
+
+.newEventButton:hover {
+  border-color: #8b4af3;
+  background: #8b4af3;
+}
+
+.newEventButton svg {
+  width: 16px;
+  height: 16px;
+}
+
+.tableCard {
+  overflow: hidden;
+  border: 1px solid #4a4455;
+  border-radius: 24px;
+  background: #171b26;
+}
+
+.toolbar {
+  display: flex;
+  min-height: 80px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 22px;
+  border-bottom: 1px solid #4a4455;
+}
+
+.filters {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+}
+
+.searchBox {
+  display: flex;
+  width: min(288px, 42vw);
+  min-height: 40px;
+  align-items: center;
+  gap: 9px;
+  padding: 0 11px;
+  border: 1px solid #4a4455;
+  border-radius: 8px;
+  background: #0a0e18;
+  color: #ccc3d8;
+}
+
+.searchBox:focus-within,
+.categorySelect:focus-within {
+  border-color: #d2bbff;
+  outline: 2px solid rgb(210 187 255 / 18%);
+}
+
+.searchBox > svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  color: #a7a0b3;
+}
+
+.searchBox input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #dfe2f1;
+  font: inherit;
+  font-size: 12px;
+}
+
+.searchBox input::placeholder {
+  color: #8e899a;
+  opacity: 1;
+}
+
+.searchBox input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.clearSearch {
+  display: inline-flex;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #ccc3d8;
+  cursor: pointer;
+}
+
+.clearSearch:hover {
+  background: #262a35;
+  color: #dfe2f1;
+}
+
+.clearSearch svg {
+  width: 14px;
+  height: 14px;
+}
+
+.categorySelect {
+  display: flex;
+  width: 190px;
+  min-height: 40px;
+  align-items: center;
+  padding: 0 10px;
+  border: 1px solid #4a4455;
+  border-radius: 8px;
+  background: #0a0e18;
+}
+
+.categorySelect select {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #dfe2f1;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.categorySelect option {
+  background: #171b26;
+  color: #dfe2f1;
+}
+
+.recordCount {
+  flex: 0 0 auto;
+  color: #ccc3d8;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tableScroller {
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-color: #4a4455 #171b26;
+  scrollbar-width: thin;
+}
+
+.eventsTable {
+  width: 100%;
+  min-width: 1070px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.eventsTable thead {
+  background: #1c1f2a;
+}
+
+.eventsTable th {
+  height: 48px;
+  padding: 0 16px;
+  color: #ccc3d8;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+.eventsTable th:first-child,
+.eventsTable td:first-child {
+  padding-left: 22px;
+}
+
+.eventsTable th:last-child,
+.eventsTable td:last-child {
+  padding-right: 22px;
+}
+
+.eventsTable tbody tr {
+  border-top: 1px solid rgb(74 68 85 / 72%);
+  transition: background-color 120ms ease-out;
+}
+
+.eventsTable tbody tr:hover {
+  background: #1c1f2a;
+}
+
+.eventsTable td {
+  height: 76px;
+  padding: 12px 16px;
+  color: #dfe2f1;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.sortButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+.sortButton:hover {
+  color: #d2bbff;
+}
+
+.sortButton svg {
+  width: 14px;
+  height: 14px;
+  color: #d2bbff;
+}
+
+.eventCode,
+.numericCell,
+.seatStatus {
+  font-family: var(--font-mono), monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.eventCode {
+  color: #d2bbff;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.eventNameCell {
+  display: flex;
+  max-width: 270px;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.eventName {
+  overflow: hidden;
+  color: #dfe2f1;
+  font-size: 14px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+}
+
+.eventVenue {
+  overflow: hidden;
+  color: #a9a2b3;
+  font-size: 11px;
+  text-overflow: ellipsis;
+}
+
+.categoryBadge {
+  display: inline-flex;
+  max-width: 160px;
+  min-height: 25px;
+  align-items: center;
+  padding: 0 9px;
+  border: 1px solid rgb(210 187 255 / 20%);
+  border-radius: 9999px;
+  background: rgb(124 58 237 / 12%);
+  color: #d2bbff;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.dateCell {
+  color: #ccc3d8 !important;
+}
+
+.numericCell {
+  color: #dfe2f1 !important;
+  font-size: 13px !important;
+  font-weight: 500;
+}
+
+.seatStatus {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.available {
+  color: #34d399;
+}
+
+.lowStock {
+  color: #fbbf24;
+}
+
+.soldOut {
+  color: #ffb4ab;
+}
+
+.actionsHeader {
+  text-align: right;
+}
+
+.rowActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+}
+
+.seatsButton,
+.iconButton {
+  display: inline-flex;
+  min-width: 34px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #4a4455;
+  border-radius: 8px;
+  background: #1c1f2a;
+  color: #dfe2f1;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    border-color 120ms ease-out,
+    background-color 120ms ease-out,
+    color 120ms ease-out;
+}
+
+.seatsButton {
+  min-width: 78px;
+  gap: 4px;
+  padding: 0 9px;
+  border-radius: 9999px;
+  color: #d2bbff;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.seatsButton svg {
+  width: 13px;
+  height: 13px;
+}
+
+.iconButton svg {
+  width: 15px;
+  height: 15px;
+}
+
+.seatsButton:hover,
+.iconButton:hover {
+  border-color: #d2bbff;
+  background: #262a35;
+}
+
+.deleteIconButton {
+  color: #ffb4ab;
+}
+
+.deleteIconButton:hover {
+  border-color: #ffb4ab;
+  background: rgb(147 0 10 / 25%);
+}
+
+.emptyState {
+  height: 210px !important;
+  text-align: center;
+  white-space: normal !important;
+}
+
+.emptyState svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+  margin: 0 auto 9px;
+  color: #d2bbff;
+}
+
+.emptyState strong,
+.emptyState span {
+  display: block;
+}
+
+.emptyState strong {
+  color: #dfe2f1;
+  font-size: 14px;
+}
+
+.emptyState span {
+  margin-top: 4px;
+  color: #aaa4b5;
+  font-size: 12px;
+}
+
+.emptyState button {
+  margin-top: 10px;
+  border: 0;
+  background: transparent;
+  color: #d2bbff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.deleteError {
+  padding: 10px 12px;
+  border: 1px solid rgb(255 180 171 / 45%);
+  border-radius: 8px;
+  background: rgb(255 180 171 / 8%);
+  color: #ffb4ab !important;
+}
+
+.pagination {
+  display: flex;
+  min-height: 68px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 22px;
+  border-top: 1px solid #4a4455;
+}
+
+.pageSummary {
+  color: #ccc3d8;
+  font-size: 12px;
+}
+
+.paginationControls {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.paginationButton {
+  min-height: 34px;
+  padding: 0 11px;
+  border: 1px solid #4a4455;
+  border-radius: 7px;
+  background: #1c1f2a;
+  color: #dfe2f1;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.paginationButton:not(:disabled):hover {
+  border-color: #d2bbff;
+  color: #d2bbff;
+}
+
+.paginationButton:disabled {
+  background: #313540;
+  color: #8f8998;
+  cursor: not-allowed;
+}
+
+.pageNumber {
+  min-width: 42px;
+  color: #a9a2b3;
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  text-align: center;
+}
+
+.modalBackdrop {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgb(0 0 0 / 75%);
+}
+
+.deleteDialog {
+  width: min(100%, 448px);
+  padding: 28px;
+  border: 1px solid #4a4455;
+  border-radius: 24px;
+  background: #171b26;
+  box-shadow: 0 24px 80px rgb(0 0 0 / 45%);
+}
+
+.deleteIcon {
+  display: flex;
+  width: 48px;
+  height: 48px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  border: 1px solid rgb(255 180 171 / 25%);
+  border-radius: 50%;
+  background: rgb(147 0 10 / 28%);
+  color: #ffb4ab;
+}
+
+.deleteIcon svg {
+  width: 21px;
+  height: 21px;
+}
+
+.deleteDialog h2 {
+  margin: 0;
+  color: #dfe2f1;
+  font-family: var(--font-display), sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
+}
+
+.deleteDialog p {
+  margin: 10px 0 24px;
+  color: #ccc3d8;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.dialogActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.cancelButton,
+.confirmDeleteButton {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid #4a4455;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cancelButton {
+  background: #1c1f2a;
+  color: #dfe2f1;
+}
+
+.cancelButton:hover {
+  border-color: #d2bbff;
+}
+
+.confirmDeleteButton {
+  border-color: #93000a;
+  background: #93000a;
+  color: #ffdad6;
+}
+
+.confirmDeleteButton:hover {
+  border-color: #b3261e;
+  background: #b3261e;
+}
+
+.confirmDeleteButton:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.page a:focus-visible,
+.page button:focus-visible,
+.page select:focus-visible,
+.page input:focus-visible {
+  outline: 2px solid #d2bbff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .pageHeading h2 {
+    font-size: 24px;
+    line-height: 31px;
+  }
+
+  .toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 11px;
+    padding: 15px 16px;
+  }
+
+  .filters {
+    width: 100%;
+  }
+
+  .searchBox {
+    width: auto;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .categorySelect {
+    width: min(190px, 42%);
+    flex: 0 0 auto;
+  }
+
+  .recordCount {
+    align-self: flex-end;
+    margin-top: -1px;
+  }
+
+  .eventsTable th:first-child,
+  .eventsTable td:first-child {
+    padding-left: 16px;
+  }
+
+  .eventsTable th:last-child,
+  .eventsTable td:last-child {
+    padding-right: 16px;
+  }
+
+  .pagination {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+}
+
+@media (max-width: 520px) {
+  .pageHeading {
+    align-items: flex-start;
+  }
+
+  .pageHeading h2 {
+    font-size: 22px;
+  }
+
+  .subtitle {
+    max-width: 250px;
+    font-size: 12px;
+  }
+
+  .newEventButton {
+    min-height: 36px;
+    gap: 4px;
+    padding: 0 9px;
+    font-size: 11px;
+  }
+
+  .newEventButton svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .filters {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .searchBox,
+  .categorySelect {
+    width: 100%;
+    min-height: 40px;
+  }
+
+  .recordCount {
+    font-size: 11px;
+  }
+
+  .pagination {
+    align-items: flex-start;
+    flex-direction: column;
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+
+  .paginationControls {
+    align-self: flex-end;
+  }
+
+  .deleteDialog {
+    padding: 22px;
+    border-radius: 20px;
+  }
+
+  .dialogActions {
+    flex-direction: column-reverse;
+  }
+
+  .cancelButton,
+  .confirmDeleteButton {
+    width: 100%;
+  }
+}

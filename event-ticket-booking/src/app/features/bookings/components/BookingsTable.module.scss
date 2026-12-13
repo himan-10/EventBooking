@@ -1,0 +1,297 @@
+.tableScroller {
+  overflow-x: auto;
+  background: var(--color-surface);
+  scrollbar-color: var(--color-border) var(--color-app-shell);
+}
+
+.table {
+  width: 100%;
+  min-width: 930px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.table thead {
+  background: var(--color-container);
+}
+
+.table th {
+  height: 48px;
+  padding: 0 16px;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.sortButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  transition: color 120ms ease-out;
+}
+
+.sortButton:hover,
+.sorted {
+  color: var(--color-primary-accent);
+}
+
+.sortIcon {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  opacity: 0.65;
+}
+
+.sorted .sortIcon {
+  opacity: 1;
+}
+
+.table td {
+  height: 78px;
+  padding: 12px 16px;
+  border-top: 1px solid rgb(74 68 85 / 75%);
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  vertical-align: middle;
+}
+
+.pagination {
+  display: flex;
+  min-height: 64px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 20px;
+  border-top: 1px solid var(--color-border);
+}
+
+.pagination p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+
+.pageControls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pageControls button,
+.pageNumber {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 7px;
+  background: var(--color-container);
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pageControls button {
+  cursor: pointer;
+}
+
+.pageControls button:hover:not(:disabled) {
+  border-color: var(--color-primary-accent);
+  color: var(--color-primary-accent);
+}
+
+.pageControls button svg {
+  width: 15px;
+  height: 15px;
+}
+
+.pageControls button:disabled {
+  border-color: rgb(74 68 85 / 60%);
+  background: var(--color-surface-high);
+  color: rgb(204 195 216 / 50%);
+  cursor: not-allowed;
+}
+
+.pageNumber {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-primary-text);
+}
+
+.table tbody tr {
+  transition: background-color 120ms ease-out;
+}
+
+.table tbody tr:hover {
+  background: var(--color-container);
+}
+
+.bookingId,
+.numericCell,
+.priceCell {
+  color: var(--color-text-primary);
+  font-family: var(--font-code), monospace;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.bookingId {
+  color: var(--color-primary-accent);
+}
+
+.numericCell {
+  display: inline-block;
+  min-width: 28px;
+  text-align: center;
+}
+
+.eventCell {
+  display: grid;
+  gap: 5px;
+  min-width: 220px;
+}
+
+.eventCell > a {
+  width: fit-content;
+  color: var(--color-text-primary);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.eventCell > a:hover {
+  color: var(--color-primary-accent);
+}
+
+.eventCell > span,
+.dateCell {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.eventCell > span svg,
+.dateCell svg {
+  width: 13px;
+  height: 13px;
+  flex: 0 0 auto;
+  color: var(--color-primary-accent);
+}
+
+.statusBadge {
+  display: inline-flex;
+  min-height: 25px;
+  align-items: center;
+  padding: 0 10px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.confirmed {
+  background: var(--color-success-container);
+  color: #A7F3D0;
+}
+
+.cancelled {
+  background: var(--color-error-container);
+  color: #FFDAD6;
+}
+
+.completed {
+  background: var(--color-surface-high);
+  color: var(--color-text-secondary);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.actions a,
+.actions button {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 120ms ease-out, background-color 120ms ease-out;
+}
+
+.viewButton,
+.receiptButton {
+  border-color: var(--color-border) !important;
+  background: var(--color-container);
+  color: var(--color-text-primary);
+}
+
+.viewButton:hover,
+.receiptButton:hover {
+  border-color: var(--color-primary-accent) !important;
+}
+
+.cancelButton {
+  border-color: rgb(255 180 171 / 40%) !important;
+  background: rgb(147 0 10 / 25%);
+  color: #FFDAD6;
+}
+
+.cancelButton:hover {
+  background: var(--color-error-container);
+}
+
+.noResults {
+  height: 120px !important;
+  color: var(--color-text-secondary) !important;
+  text-align: center;
+}
+
+.table :is(a, button):focus-visible {
+  outline: 2px solid var(--color-primary-accent);
+  outline-offset: 3px;
+}
+
+.pagination button:focus-visible {
+  outline: 2px solid var(--color-primary-accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .pagination {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 14px;
+  }
+
+  .pageControls {
+    width: 100%;
+  }
+
+  .pageControls button:first-child,
+  .pageControls button:last-child {
+    flex: 1;
+  }
+}

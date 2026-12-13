@@ -1,0 +1,156 @@
+.overview {
+  min-width: 0;
+}
+
+.banner {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border: 1px solid rgb(210 187 255 / 18%);
+  border-radius: 24px;
+  background-color: var(--color-container);
+  background-position: center;
+  background-size: cover;
+}
+
+.categoryBadge {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  min-height: 32px;
+  align-content: center;
+  padding: 0 12px;
+  border: 1px solid rgb(210 187 255 / 32%);
+  border-radius: 9999px;
+  background: rgb(10 14 24 / 86%);
+  color: var(--color-primary-accent);
+  font-size: 12px;
+  font-weight: 600;
+  backdrop-filter: blur(10px);
+}
+
+.eventInfo {
+  padding-top: 24px;
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.eventCode {
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--color-container);
+  color: var(--color-text-secondary);
+  font-family: var(--font-code), monospace;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.availability {
+  padding: 6px 10px;
+  border-radius: 9999px;
+  background: rgb(6 78 59 / 72%);
+  color: var(--color-success);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.eventInfo h1 {
+  margin: 16px 0 10px;
+  color: var(--color-text-primary);
+  font-family: var(--font-display), sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 40px;
+  letter-spacing: -0.4px;
+}
+
+.description {
+  max-width: 760px;
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.attributes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.attributeCard {
+  display: flex;
+  min-height: 112px;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface);
+}
+
+.attributeIcon {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 8px;
+  background: #262A35;
+  color: var(--color-primary-accent);
+}
+
+.attributeIcon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.attributeCard div {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.attributeLabel {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.attributeCard strong {
+  color: var(--color-text-primary);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 22px;
+}
+
+.attributeCard small {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+@media (max-width: 580px) {
+  .banner {
+    border-radius: 18px;
+  }
+
+  .categoryBadge {
+    top: 12px;
+    left: 12px;
+  }
+
+  .eventInfo h1 {
+    font-size: 26px;
+    line-height: 34px;
+  }
+
+  .attributes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

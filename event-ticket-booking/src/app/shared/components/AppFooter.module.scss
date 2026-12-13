@@ -1,0 +1,128 @@
+.footer {
+  border-top: 1px solid var(--color-border);
+  background: var(--color-app-shell);
+}
+
+.footerContainer {
+  width: min(100%, 1280px);
+  padding: 48px 32px 20px;
+}
+
+.footerMain {
+  display: flex;
+  justify-content: space-between;
+  gap: 48px;
+  padding-bottom: 36px;
+}
+
+.brandBlock {
+  max-width: 380px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-text-primary);
+  font-family: var(--font-display), sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  text-decoration: none;
+}
+
+.brandIcon {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--color-primary);
+  color: var(--color-primary-text);
+}
+
+.brandIcon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.brandBlock p {
+  max-width: 330px;
+  margin: 16px 0 0;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.footerNav {
+  display: grid;
+  min-width: 180px;
+  gap: 12px;
+  align-content: start;
+}
+
+.footerNav h2 {
+  margin: 0 0 4px;
+  color: var(--color-text-primary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.footerNav a {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 5px;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  text-decoration: none;
+  transition: color 120ms ease-out;
+}
+
+.footerNav a:hover {
+  color: var(--color-primary-accent);
+}
+
+.footerNav a svg {
+  width: 13px;
+  height: 13px;
+  opacity: 0;
+  transition: opacity 120ms ease-out;
+}
+
+.footerNav a:hover svg,
+.footerNav a:focus-visible svg {
+  opacity: 1;
+}
+
+.copyright {
+  padding-top: 18px;
+  border-top: 1px solid rgb(74 68 85 / 60%);
+  color: rgb(204 195 216 / 66%);
+  font-size: 12px;
+}
+
+.footer :is(a):focus-visible {
+  outline: 2px solid var(--color-primary-accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .footerContainer {
+    padding: 36px 20px 18px;
+  }
+
+  .footerMain {
+    flex-direction: column;
+    gap: 32px;
+    padding-bottom: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer *,
+  .footer *::before,
+  .footer *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,104 @@
+.card {
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+  background: var(--color-surface);
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.header h2 {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-family: var(--font-display), sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 26px;
+}
+
+.header p {
+  margin: 5px 0 0;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.unit {
+  color: var(--color-primary-accent);
+  font-family: var(--font-code), monospace;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.chart {
+  height: 224px;
+  margin-top: 20px;
+  padding: 12px 0 0;
+  border-bottom: 1px solid rgb(74 68 85 / 75%);
+}
+
+.bars {
+  display: grid;
+  height: 100%;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  align-items: end;
+  gap: 12px;
+}
+
+.month {
+  display: flex;
+  height: 100%;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.barSlot {
+  display: flex;
+  width: 100%;
+  min-height: 0;
+  flex: 1;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.bar {
+  width: min(100%, 40px);
+  border-radius: 4px 4px 0 0;
+  background: var(--color-primary);
+}
+
+.currentMonth {
+  background: var(--color-primary-accent);
+  opacity: 1 !important;
+}
+
+.currentLabel {
+  color: var(--color-primary-accent);
+}
+
+@media (max-width: 560px) {
+  .card {
+    padding: 20px 16px;
+  }
+
+  .bars {
+    gap: 7px;
+  }
+
+  .month {
+    font-size: 10px;
+  }
+}

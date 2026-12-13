@@ -1,0 +1,332 @@
+.header {
+  position: sticky;
+  z-index: 40;
+  top: 0;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-app-shell);
+}
+
+.headerInner {
+  width: min(100%, 1280px);
+  min-height: 64px;
+  gap: 42px;
+  padding: 0 32px;
+}
+
+.brand {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-text-primary);
+  font-family: var(--font-display), sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  text-decoration: none;
+}
+
+.brandIcon {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid rgb(210 187 255 / 28%);
+  border-radius: 10px;
+  background: var(--color-primary);
+  color: var(--color-primary-text);
+}
+
+.brandIcon svg {
+  width: 19px;
+  height: 19px;
+  stroke-width: 1.8;
+}
+
+.desktopNav {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 28px;
+}
+
+.navLink,
+.activeLink {
+  display: inline-flex;
+  min-height: 64px;
+  align-items: center;
+  border-bottom: 2px solid transparent;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    color 120ms ease-out,
+    border-color 120ms ease-out;
+}
+
+.navLink:hover,
+.navLink:focus-visible {
+  color: var(--color-primary-accent);
+}
+
+.activeLink {
+  border-bottom-color: var(--color-primary);
+  color: var(--color-primary-accent);
+}
+
+.actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.adminButton,
+.signInButton {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 120ms ease-out,
+    border-color 120ms ease-out,
+    color 120ms ease-out;
+}
+
+.userPill {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  gap: 9px;
+  padding: 0 12px 0 6px;
+  border: 1px solid var(--color-border);
+  border-radius: 9999px;
+  color: var(--color-text-primary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.userAvatar {
+  display: inline-grid;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 9999px;
+  background: var(--color-primary);
+  color: var(--color-primary-text);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.mobileUser {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 9px;
+  padding: 0 12px;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.adminButton {
+  background: transparent;
+  color: var(--color-text-secondary);
+}
+
+.adminButton:hover {
+  border-color: var(--color-primary-accent);
+  color: var(--color-primary-accent);
+}
+
+.signInButton {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-primary-text);
+}
+
+.signInButton:hover {
+  border-color: var(--color-primary-accent);
+  color: var(--color-primary-text);
+}
+
+.signOutButton,
+.mobileSignOut {
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.signOutButton:hover,
+.mobileSignOut:hover {
+  border-color: var(--color-primary-accent);
+  color: var(--color-primary-accent);
+}
+
+.authError {
+  margin: 0;
+  padding: 8px 20px;
+  background: rgb(255 180 171 / 10%);
+  color: #ffb4ab;
+  font-size: 12px;
+  text-align: right;
+}
+
+.adminButton svg,
+.signInButton svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.8;
+}
+
+.menuButton,
+.mobileNav {
+  display: none;
+}
+
+.header :is(a, button):focus-visible {
+  outline: 2px solid var(--color-primary-accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 960px) {
+  .headerInner {
+    gap: 24px;
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+
+  .desktopNav {
+    gap: 18px;
+  }
+
+  .actions {
+    gap: 8px;
+  }
+
+  .adminButton,
+  .signInButton {
+    padding: 0 10px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 760px) {
+  .headerInner {
+    justify-content: space-between;
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .desktopNav,
+  .actions {
+    display: none;
+  }
+
+  .menuButton {
+    display: grid;
+    width: 40px;
+    height: 40px;
+    place-items: center;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-surface);
+    color: var(--color-text-primary);
+    cursor: pointer;
+  }
+
+  .menuButton svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .mobileNav {
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px 20px 20px;
+    border-top: 1px solid rgb(74 68 85 / 60%);
+    background: var(--color-app-shell);
+  }
+
+  .mobileNavOpen {
+    display: flex;
+  }
+
+  .mobileNav .navLink,
+  .mobileNav .activeLink,
+  .mobileAction,
+  .mobileSignIn {
+    min-height: 44px;
+    justify-content: flex-start;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 8px;
+  }
+
+  .mobileNav .activeLink {
+    background: rgb(124 58 237 / 14%);
+  }
+
+  .mobileNav .navLink:hover,
+  .mobileNav .activeLink:hover {
+    background: var(--color-surface);
+  }
+
+  .mobileAction,
+  .mobileSignIn {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--color-text-secondary);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .mobileSignIn {
+    background: var(--color-primary);
+    color: var(--color-primary-text);
+  }
+
+  .mobileSignOut {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 0 12px;
+    border: 0;
+  }
+
+  .mobileAction svg,
+  .mobileSignIn svg {
+    width: 17px;
+    height: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header *,
+  .header *::before,
+  .header *::after,
+  .mobileNav *,
+  .mobileNav *::before,
+  .mobileNav *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
